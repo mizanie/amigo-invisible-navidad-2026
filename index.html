@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Invisible 2026 🎄</title>
+<style>
+:root { --bg:#f7f2e9; --card:#fffdf8; --ink:#342b27; --accent:#8b1e2d; --gold:#c59b45; --muted:#756b63; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; font-family:Georgia, "Times New Roman", serif; color:var(--ink);
+background: radial-gradient(circle at top, #fffaf0 0, var(--bg) 55%, #eee3d4 100%); }
+.wrap { max-width:760px; margin:auto; padding:28px 18px 60px; }
+header { text-align:center; padding:20px 0 24px; }
+h1 { margin:0; font-size:clamp(2rem,6vw,3.4rem); color:var(--accent); }
+.subtitle { color:var(--muted); font-family:Arial,sans-serif; margin-top:8px; }
+.card { background:rgba(255,253,248,.94); border:1px solid #e7dac6; border-radius:24px; padding:24px;
+box-shadow:0 10px 35px rgba(70,45,20,.10); }
+label { display:block; font-family:Arial,sans-serif; font-weight:700; margin-bottom:8px; }
+.row { display:flex; gap:10px; }
+input { flex:1; padding:14px 16px; border:1px solid #cdbda8; border-radius:14px; font-size:1rem; outline:none; }
+input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(197,155,69,.15); }
+button { border:0; border-radius:14px; padding:14px 18px; background:var(--accent); color:white; font-weight:700; cursor:pointer; }
+button:hover { filter:brightness(1.08); }
+.error { color:#a11; font-family:Arial,sans-serif; margin-top:10px; display:none; }
+.result { margin-top:22px; display:none; }
+.badge { color:var(--accent); font-family:Arial,sans-serif; font-weight:800; letter-spacing:.04em; }
+h2 { margin:6px 0 18px; color:var(--accent); font-size:2rem; }
+.section { margin-top:20px; padding-top:18px; border-top:1px solid #eadfce; }
+.section h3 { margin:0 0 10px; font-family:Arial,sans-serif; font-size:1rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+ul { margin:8px 0 0 20px; padding:0; line-height:1.65; } .rawtext { white-space:pre-wrap; line-height:1.65; }
+.msg { background:#fbf3df; border-left:4px solid var(--gold); padding:14px 16px; border-radius:10px; line-height:1.55; }
+.links a { display:inline-block; margin:6px 6px 0 0; padding:9px 12px; border-radius:999px; background:#f1e6d3; color:var(--accent); text-decoration:none; font-family:Arial,sans-serif; font-size:.9rem; }
+.note { margin-top:20px; color:var(--muted); font: .85rem Arial,sans-serif; line-height:1.5; text-align:center; }
+footer { text-align:center; color:#8a7d70; margin-top:24px; font: .8rem Arial,sans-serif; }
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🎄 Amigo Invisible 2026 🎁</h1>
+<div class="subtitle">Ingresá la clave que recibiste para ver la lista de deseos.</div>
+</header>
+
+<div class="card">
+<label for="key">🔐 Tu clave</label>
+<div class="row">
+<input id="key" autocomplete="off" placeholder="Ej.: ROSA">
+<button onclick="showList()">Ver mi lista</button>
+</div>
+<div id="error" class="error">Clave incorrecta. Revisala e intentá nuevamente.</div>
+
+<div id="result" class="result">
+<div class="badge">🎁 TE TOCÓ</div>
+<h2 id="name"></h2>
+
+<div class="section">
+<h3>💌 Mensaje</h3>
+<div id="message" class="msg"></div>
+</div>
+
+<div class="section">
+<h3>🎀 Lista de deseos</h3>
+<div id="wishes" class="rawtext"></div>
+</div>
+
+<div class="section">
+<h3>📏 Talles / referencias</h3>
+<div id="sizes"></div>
+</div>
+
+<div class="section links" id="linksSection">
+<h3>🔗 Links e ideas</h3>
+<div id="links"></div>
+</div>
+</div>
+
+<div class="note">💡 Guardá tu clave. Esta página no muestra ninguna lista hasta que se ingresa una clave válida.</div>
+</div>
+
+<footer>Hecho para el Amigo Invisible 2026 🎄</footer>
+</div>
+
+<script>
+const people = [{"name":"CLAUDIO","key":"GORRA","message":"-Que no sea Rata 🤣","sizes":"-Calzado 40 - Ropa XL ","wishes":"-Lo que sea pero de Buena Marca","links":[]},{"name":"NANCY","key":"LANCHA","message":"-La reme de cangrejo q se ve linda , no ese cangrejo feo como el perro salchicha q tienen todas !! Blazer q sea forrado adentro, en vizzano soy nro 35. Buzos cortos tampoco top","sizes":"-En blazer talle M, buzo talle M , zapatos 35/36 depende, mi pie mide 23cm o 23,5 cm Remera talle M zapatillas 35/36 depende","wishes":"Remera de cangrejo pero linda, Zapatos vizzano color gris-talle 35 en vizzano, sino 36 mi pie mide 23 cm o 23,5 mas o menos, Blazer color beige muy clarito ( corto en lo posible), Buzo canguro color violeta con capucha, Aritos grandes rojos de flor, Buzo adidas rojo con 3 rayas blancas (no largo), Zapatillas (pongo link), cinturón de moño\n[https://ar.pinterest.com/melaniepedersen22/nancy/](https://ar.pinterest.com/melaniepedersen22/nancy/)","links":[["https://ar.pinterest.com/melaniepedersen22/nancy/","https://ar.pinterest.com/melaniepedersen22/nancy/"]]},{"name":"PEQUE","key":"ROJO","message":"-Ropa clasica, remeras blancas o negras, para salir. Cortes regulares o apenas over side. Cualquier cosa va a estar bien! <3","sizes":"Talle M, de gorra talle S.","wishes":"-Piluso adidas/nike/puma negro comun, libro el silmarilion tapa dura, perfume arabe, juego de mesa el señor de los anillos de Maldon. Sweater negro, gris o blanco comun.","links":[]},{"name":"ANTONELLA","key":"SALMON","message":"-cualquier cosa me va a gustar, me cansé de escribir y pegar links,pero lo hice rapido y no se me ocurrieron mas cosas para ayudar, yo para dar una idea, no tiene que ser especificamente eso, tkm amigooo 🎄🤶🏼✨","sizes":"-Talle M o L de remera depende el modelo y de pantalon 46 aprox, corpiño 100","wishes":"-Me gustan mucho los perfumitos y todo para pintar, como los libros de disney con marcadores acrilicos, todo lo de papeleria me gusta ahre tambien zuecos y zapatillas ballerinas o ese estilo de ahora, o sandalias negras de verano comodas \n\n-matero de las moras está 45k con yerbera doble correa bolsillo para el celu y porta bombilla en color chocolate ahre [https://www.instagram.com/reel/Dc9ZoqsR37h/?dmpr=MWlmbW1xY2ltaWYxZw==](https://www.instagram.com/reel/Dc9ZoqsR37h/?dmpr=MWlmbW1xY2ltaWYxZw==)\n\n-brazalete italiano con dijes me encanta [https://reivan4.mitiendanube.com/productos/brazalete-dorado-liso-italiano/](https://reivan4.mitiendanube.com/productos/brazalete-dorado-liso-italiano/)\n\n[https://avanticharm.mitiendanegocio.com/productos/dorados](https://avanticharm.mitiendanegocio.com/productos/dorados)\n\n-anillitos alguno con mis iniciales redondito dorado me gustaria tambien [https://www.savagegallery.com.ar/anillos/dorados1/](https://www.savagegallery.com.ar/anillos/dorados1/)\n\n[https://joyasnogal.com.ar/productos/anillo-aurelio-helzj/](https://joyasnogal.com.ar/productos/anillo-aurelio-helzj/)\n\n-libros, me gustaria empezar a leer fantasia la saga ACOTAR vi que está linda, son 6 libros y el primero se llama: una corte de rosas y espinas o sino el principe cruel es una saga que creo que es de fantasia tambien\n\n -gorra [https://www.moov.com.ar/gorra-adidas-corduroy/ADKV6827_OSFM_1.html?gad_source=1&gad_campaignid=23677650232&gclid=CjwKCAiA5Y_YBhBbEiwAK5Dl7aeUYGkMsnvT76sxX-uUj2giWMmgiobHJp2_1sym1zbC61CsIhX3xxoClmsQAvD_BwE](https://www.moov.com.ar/gorra-adidas-corduroy/ADKV6827_OSFM_1.html?gad_source=1&gad_campaignid=23677650232&gclid=CjwKCAiA5Y_YBhBbEiwAK5Dl7aeUYGkMsnvT76sxX-uUj2giWMmgiobHJp2_1sym1zbC61CsIhX3xxoClmsQAvD_BwE)\n\n-pijama [https://bodyholy.empretienda.com.ar/pijamas/combo-grunoncito](https://bodyholy.empretienda.com.ar/pijamas/combo-grunoncito) o cualquiera porque nunca compre en esa tienda hay que ver si es confiable \n\n-ropa [https://www.rameesamor.com.ar/ropita-canchera/](https://www.rameesamor.com.ar/ropita-canchera/)\n\n[https://www.cinnamonba.com/](https://www.cinnamonba.com/)\n\no cualquier cosa me gusta, un cardigan tejido para el verano estaria re lindo o algun vestidito liviano \n\no para entrenar tambien puede ser \n\nsi es ropa interior con aro y sin relleno talle 100 [https://www.la-roseraie.com.ar/](https://www.la-roseraie.com.ar) \n\nlas bikinis de ahora superpuestas me gustan tambien \n\nbueno me aburri, si son accesorios dorados, yo soy facil me gusta todo, acuerdense que soy gordix xd","links":[]},{"name":"MELANIE","key":"RANA","message":"-no es necesario k si o si sea de la lista, cualquier cosa esta bien en realidad, me gusta pintar, pinceles nunca están de más, me gusta cualquier libro, no te estreses","sizes":"Pie: 23 cm Talle S, depende igual que ropa pero usualmente es s – corpiñio talle 85 - pantalon 36","wishes":"-Collar de la virgen maría, chiquito y delicado, dorado\n\n- Amariaa una luna que acompañe a mi peluche de sol, busque pero no encontré, tendría k medir mas de 45cm maso, es mas grande k mi pene\n\n-Un pijama lindo (los que tengo están hechos aka) o un pijama short y musculosa delicado y onda romántico\n\n-Una agenda 2027, como la que tengo de todomoda para el laburo\n\n-Cartera bordo/roja de charol \n\n-Un atril!\n\n-Un buzo/campera adidas onda así ta piola [https://i.pinimg.com/736x/a2/49/6b/a2496bace7f8c8f407b67cfab108bd4c.jpg](https://i.pinimg.com/736x/a2/49/6b/a2496bace7f8c8f407b67cfab108bd4c.jpg)\n\n(mari conoce uno k vende imitación buena de ese buzo) o una remera de adidas con franjitas mg tambien]\n\n-una minipimer piola como la de anto\n\n-[https://dillonceramica.com/productos/porta-sahumerio-sin-cara/](https://dillonceramica.com/productos/porta-sahumerio-sin-cara/)\n\n-[https://www.la-roseraie.com.ar/](https://www.la-roseraie.com.ar/)\n\n-hace mucho busco una pollera onda así: [https://i.pinimg.com/736x/a7/88/04/a78804f907083e0a3383b848c655897c.jpg](https://i.pinimg.com/736x/a7/88/04/a78804f907083e0a3383b848c655897c.jpg)\n la única que encontré parecida que vendan en arg es esta: [https://andibsas.com.ar/productos/the-bianca-skirt-negro/](https://andibsas.com.ar/productos/the-bianca-skirt-negro/) \n\n-algun llavero de peluche bt21 original o que k no se vea pete (me gusta tata en primer lugar, después coky y despues shooky)","links":[]},{"name":"MARIANO","key":"PERFUME","message":"-que cosa esta franqui che","sizes":"-24 cm de pie, pantalon 40 parte de arriba S o M depende","wishes":"-suecos- afeitadora corte safe razor- organizadores- camiseta de fútbol- ropa interior nunca viene mal😉no se vofi sorprendeme con lo q sea, yo tire asi huevadas rápidas","links":[]}];
+
+function showList() {
+  const entered = document.getElementById('key').value.trim().toUpperCase();
+  const person = people.find(p => p.key.toUpperCase() === entered);
+  const result = document.getElementById('result');
+  const error = document.getElementById('error');
+
+  if (!person) {
+    result.style.display = 'none';
+    error.style.display = 'block';
+    return;
+  }
+
+  error.style.display = 'none';
+  document.getElementById('name').textContent = person.name;
+  document.getElementById('message').textContent = person.message;
+  document.getElementById('sizes').textContent = person.sizes;
+
+  const wishes = document.getElementById('wishes');
+  wishes.textContent = person.wishes;
+
+  const linksSection = document.getElementById('linksSection');
+  const links = document.getElementById('links');
+  links.innerHTML = '';
+  if (person.links.length) {
+    linksSection.style.display = 'block';
+    person.links.forEach(([label,url]) => {
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = label;
+      links.appendChild(a);
+    });
+  } else {
+    linksSection.style.display = 'none';
+  }
+
+  result.style.display = 'block';
+  result.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+document.getElementById('key').addEventListener('keydown', e => {
+  if (e.key === 'Enter') showList();
+});
+</script>
+</body>
+</html>
